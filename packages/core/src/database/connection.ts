@@ -1,4 +1,3 @@
-import BetterSqlite3 from "better-sqlite3";
 import { Kysely, SqliteDialect } from "kysely";
 
 import { kyselyLogOption } from "./instrumentation.js";
@@ -47,6 +46,8 @@ export function createDatabase(config: DatabaseConfig): Kysely<Database> {
 	try {
 		// Handle file-based SQLite
 		if (config.url.startsWith("file:") || config.url === ":memory:") {
+			// Load the native driver only when SQLite is actually selected.
+			const BetterSqlite3 = require("better-sqlite3");
 			const dbPath = config.url === ":memory:" ? ":memory:" : config.url.replace("file:", "");
 
 			const sqlite = new BetterSqlite3(dbPath);

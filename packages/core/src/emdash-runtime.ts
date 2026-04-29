@@ -90,6 +90,35 @@ function isValidMetadataContribution(c: unknown): c is PageMetadataContribution 
 }
 
 import { after } from "./after.js";
+import {
+	handleContentCompare,
+	handleContentCountScheduled,
+	handleContentCountTrashed,
+	handleContentCreate,
+	handleContentDelete,
+	handleContentDiscardDraft,
+	handleContentDuplicate,
+	handleContentGet,
+	handleContentGetIncludingTrashed,
+	handleContentList,
+	handleContentListTrashed,
+	handleContentPermanentDelete,
+	handleContentPublish,
+	handleContentRestore,
+	handleContentSchedule,
+	handleContentTranslations,
+	handleContentUnpublish,
+	handleContentUnschedule,
+	handleContentUpdate,
+	handleMediaCreate,
+	handleMediaDelete,
+	handleMediaGet,
+	handleMediaList,
+	handleMediaUpdate,
+	handleRevisionGet,
+	handleRevisionList,
+	handleRevisionRestore,
+} from "./api/index.js";
 import { loadBundleFromR2 } from "./api/handlers/marketplace.js";
 import { runSystemCleanup } from "./cleanup.js";
 import {
@@ -97,38 +126,7 @@ import {
 	defaultCommentModerate,
 } from "./comments/moderator.js";
 import { OptionsRepository } from "./database/repositories/options.js";
-import {
-	handleContentList,
-	handleContentGet,
-	handleContentGetIncludingTrashed,
-	handleContentCreate,
-	handleContentUpdate,
-	handleContentDelete,
-	handleContentDuplicate,
-	handleContentRestore,
-	handleContentPermanentDelete,
-	handleContentListTrashed,
-	handleContentCountTrashed,
-	handleContentPublish,
-	handleContentUnpublish,
-	handleContentSchedule,
-	handleContentUnschedule,
-	handleContentCountScheduled,
-	handleContentDiscardDraft,
-	handleContentCompare,
-	handleContentTranslations,
-	handleMediaList,
-	handleMediaGet,
-	handleMediaCreate,
-	handleMediaUpdate,
-	handleMediaDelete,
-	handleRevisionList,
-	handleRevisionGet,
-	handleRevisionRestore,
-	SchemaRegistry,
-	type Database,
-	type Storage,
-} from "./index.js";
+import type { Database } from "./database/types.js";
 import { getDb } from "./loader.js";
 import { CronExecutor, type InvokeCronHookFn } from "./plugins/cron.js";
 import { definePlugin } from "./plugins/define-plugin.js";
@@ -148,6 +146,8 @@ import type { CronScheduler } from "./plugins/scheduler/types.js";
 import { PluginStateRepository } from "./plugins/state.js";
 import { getRequestContext } from "./request-context.js";
 import { FTSManager } from "./search/fts-manager.js";
+import { SchemaRegistry } from "./schema/registry.js";
+import type { Storage } from "./storage/types.js";
 
 /**
  * Map schema field types to editor field kinds

@@ -42,6 +42,22 @@ export interface LocalStorageConfig {
 }
 
 /**
+ * Vercel Blob storage configuration
+ */
+export interface VercelBlobStorageConfig {
+	/**
+	 * Blob access level.
+	 * The server-side Vercel Blob SDK currently supports public uploads here.
+	 */
+	access?: "public";
+	/**
+	 * Optional override for the Vercel Blob read/write token.
+	 * When omitted on Node, runtime uses `BLOB_READ_WRITE_TOKEN`.
+	 */
+	token?: string;
+}
+
+/**
  * Storage adapter descriptor (serializable config)
  */
 export interface StorageDescriptor {

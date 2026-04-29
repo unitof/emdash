@@ -53,7 +53,7 @@ pnpm bootstrap   # first time — set up database and seed content
 pnpm dev         # run dev server
 ```
 
-Available templates: `blog`, `portfolio`, `marketing`.
+Available templates: `blog`, `blog-vercel`, `portfolio`, `marketing`.
 
 To start fresh, delete the database and re-bootstrap:
 

@@ -11,6 +11,7 @@ export type {
 	StorageDescriptor,
 	S3StorageConfig,
 	LocalStorageConfig,
+	VercelBlobStorageConfig,
 	UploadResult,
 	DownloadResult,
 	ListResult,
@@ -26,3 +27,4 @@ export { EmDashStorageError } from "./types.js";
 // Implementations (for direct import if needed)
 export { S3Storage } from "./s3.js";
 export { LocalStorage } from "./local.js";
+export { VercelBlobStorage } from "./blob.js";

@@ -69,6 +69,10 @@
       "types": "./dist/storage/local.d.mts",
       "default": "./dist/storage/local.mjs"
     },
+    "./storage/blob": {
+      "types": "./dist/storage/blob.d.mts",
+      "default": "./dist/storage/blob.mjs"
+    },
     "./storage/s3": {
       "types": "./dist/storage/s3.d.mts",
       "default": "./dist/storage/s3.mjs"
@@ -179,6 +183,7 @@
     "@tiptap/starter-kit": "catalog:",
     "@tiptap/suggestion": "catalog:",
     "@unpic/placeholder": "^0.1.2",
+    "@vercel/blob": "catalog:",
     "arctic": "^3.7.0",
     "astro-portabletext": "^0.11.0",
     "better-sqlite3": "catalog:",

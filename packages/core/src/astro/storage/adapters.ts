@@ -27,7 +27,12 @@
  * For Cloudflare R2 bindings, use `r2()` from `@emdash-cms/cloudflare`.
  */
 
-import type { StorageDescriptor, S3StorageConfig, LocalStorageConfig } from "./types.js";
+import type {
+	StorageDescriptor,
+	S3StorageConfig,
+	LocalStorageConfig,
+	VercelBlobStorageConfig,
+} from "./types.js";
 
 /**
  * S3-compatible storage adapter
@@ -62,6 +67,31 @@ import type { StorageDescriptor, S3StorageConfig, LocalStorageConfig } from "./t
 export function s3(config: Partial<S3StorageConfig> = {}): StorageDescriptor {
 	return {
 		entrypoint: "emdash/storage/s3",
+		config,
+	};
+}
+
+/**
+ * Vercel Blob storage adapter
+ *
+ * Uses `@vercel/blob` for server uploads and reads. This adapter intentionally
+ * falls back to EmDash's direct-to-server upload flow instead of generating
+ * client-side signed upload URLs.
+ *
+ * Any omitted token is resolved from `BLOB_READ_WRITE_TOKEN` at runtime on Node.
+ *
+ * @example
+ * ```ts
+ * storage: blob()
+ *
+ * storage: blob({
+ *   access: "public",
+ * })
+ * ```
+ */
+export function blob(config: VercelBlobStorageConfig = {}): StorageDescriptor {
+	return {
+		entrypoint: "emdash/storage/blob",
 		config,
 	};
 }

@@ -1,0 +1,125 @@
+---
+title: Deploy to Vercel
+description: Deploy EmDash from the monorepo root to Vercel using Postgres and Vercel Blob.
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+The `templates/blog-vercel/` app is the Vercel-first EmDash template in this monorepo. It uses:
+
+- `@astrojs/vercel` for Astro SSR
+- PostgreSQL for EmDash data
+- Vercel Blob for media uploads
+- trusted, in-process plugins only
+
+## What This Template Does Not Do
+
+- It does **not** install WordPress themes directly. Port the theme into Astro components, layouts, and styles inside the template codebase.
+- It does **not** run WordPress plugins directly. Recreate plugin behavior as EmDash native plugins or site code.
+- It does **not** connect to your live WordPress MySQL database at runtime. Import content into EmDash's Postgres database instead.
+- It does **not** enable SQLite-only full-text search tables. The template keeps collection search support off by default on Postgres-backed Vercel deployments.
+
+## Prerequisites
+
+- A linked Vercel project
+- A Postgres integration connected to that project
+- A Blob store connected to that project
+- `EMDASH_AUTH_SECRET`
+- `EMDASH_PREVIEW_SECRET`
+
+## Environment Variables
+
+The Vercel template expects these variables:
+
+| Variable | Purpose |
+| -------- | ------- |
+| `POSTGRES_URL` or `DATABASE_URL` | Primary Postgres connection string |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob server upload token |
+| `EMDASH_AUTH_SECRET` | Passkey/session signing secret |
+| `EMDASH_PREVIEW_SECRET` | Preview URL signing secret |
+| `EMDASH_SITE_URL` | Optional canonical site URL override |
+
+Generate the EmDash secrets with:
+
+```bash
+npx emdash auth secret
+```
+
+## Build Path
+
+This repo deploys from the monorepo root on Vercel. The root build command:
+
+1. builds the workspace packages,
+2. bootstraps `templates/blog-vercel/` against Postgres,
+3. builds the template with the Vercel adapter, and
+4. promotes `templates/blog-vercel/.vercel/output` to the repo root for deployment.
+
+That flow is defined in:
+
+- `vercel.json`
+- `scripts/vercel-build.mjs`
+- `templates/blog-vercel/scripts/bootstrap.mjs`
+
+## Provisioning
+
+### Postgres
+
+Provision a Postgres integration from the Vercel Marketplace, then connect it to the project environments you need.
+
+Example with Neon:
+
+```bash
+vercel integration add neon --plan free_v3 -m region=cle1
+```
+
+### Blob
+
+Create a public Blob store and connect the generated `BLOB_READ_WRITE_TOKEN` to the project:
+
+```bash
+vercel blob create-store emdash-media --access public
+```
+
+<Aside type="note">
+	The current Vercel Blob adapter uses EmDash's direct upload route instead of signed client
+	uploads. On Vercel-hosted server uploads, keep uploads under the platform's request body limit.
+</Aside>
+
+## Local Development
+
+Pull project env vars, then run the template directly:
+
+```bash
+vercel env pull templates/blog-vercel/.env.local
+cd templates/blog-vercel
+pnpm bootstrap
+pnpm dev
+```
+
+## WordPress Migration on Vercel
+
+Use the existing EmDash WordPress importer after the site is running:
+
+<Steps>
+
+1. Import content from WordPress using the admin UI at **Settings → Import → WordPress**.
+2. Prefer the EmDash Exporter plugin on the WordPress side when available.
+3. Otherwise upload a WXR export file from **Tools → Export** in WordPress.
+4. Keep the WordPress theme and plugin migration work in Git:
+   - port themes into Astro components and CSS inside `templates/blog-vercel/src/`
+   - port plugin behavior into EmDash native plugins or project code
+
+</Steps>
+
+## Verification
+
+After a preview deployment finishes, verify at minimum:
+
+```bash
+curl -I -L https://<deployment-url>/
+curl -sS https://<deployment-url>/
+curl -I -L https://<deployment-url>/health
+curl -I -L https://<deployment-url>/_emdash/admin
+```
+
+If preview protection is enabled, create a temporary share URL first and curl that URL instead.

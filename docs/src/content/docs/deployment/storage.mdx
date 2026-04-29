@@ -12,6 +12,7 @@ EmDash stores uploaded media (images, documents, videos) in a configurable stora
 | Storage        | Best For           | Features                    |
 | -------------- | ------------------ | --------------------------- |
 | **R2 Binding** | Cloudflare Workers | Zero-config, fast           |
+| **Vercel Blob** | Vercel deployments | Managed storage, simple setup |
 | **S3**         | Any platform       | Signed uploads, CDN support |
 | **Local**      | Development        | Simple filesystem storage   |
 
@@ -87,6 +88,42 @@ storage: r2({
 <Aside type="note">
 	R2 bindings do not support signed upload URLs. If you need direct client uploads, use the S3
 	adapter with R2 credentials instead.
+</Aside>
+
+## Vercel Blob
+
+Use Vercel Blob when deploying EmDash to Vercel.
+
+```js title="astro.config.mjs"
+import emdash, { blob } from "emdash/astro";
+
+export default defineConfig({
+	integrations: [
+		emdash({
+			storage: blob({
+				access: "public",
+			}),
+		}),
+	],
+});
+```
+
+### Configuration
+
+| Option   | Type                  | Required | Description |
+| -------- | --------------------- | -------- | ----------- |
+| `access` | `"public"`               | no       | Blob access level. Defaults to `"public"`. |
+| `token`  | `string`              | no       | Optional override for `BLOB_READ_WRITE_TOKEN`. |
+
+### Runtime Behavior
+
+- The adapter resolves `token` from `BLOB_READ_WRITE_TOKEN` when omitted.
+- Public URLs remain stable through EmDash's media route: `/_emdash/api/media/file/:key`.
+- Signed client upload URLs are not generated. EmDash falls back to its direct upload endpoint.
+
+<Aside type="note">
+	Because uploads go through the server with this adapter, keep your configured
+	`maxUploadSize` within Vercel's request body limit for server uploads.
 </Aside>
 
 ## S3-Compatible Storage

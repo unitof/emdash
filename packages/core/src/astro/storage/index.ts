@@ -8,7 +8,7 @@
  */
 
 // Config-time adapter functions
-export { s3, local } from "./adapters.js";
+export { blob, s3, local } from "./adapters.js";
 
 // Types
 export type {
@@ -16,4 +16,5 @@ export type {
 	CreateStorageFn,
 	S3StorageConfig,
 	LocalStorageConfig,
+	VercelBlobStorageConfig,
 } from "./types.js";

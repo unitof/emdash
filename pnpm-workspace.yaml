@@ -13,6 +13,7 @@ packages:
   - infra/perf-monitor
 
 catalog:
+  "@astrojs/vercel": ^10.0.5
   "@arethetypeswrong/cli": ^0.18.2
   "@astrojs/check": ^0.9.7
   "@astrojs/cloudflare": ^13.1.7
@@ -48,6 +49,7 @@ catalog:
   "@types/node": 24.10.13
   "@types/react": 19.2.14
   "@types/react-dom": 19.2.3
+  "@vercel/blob": ^1.1.1
   astro: ^6.0.1
   better-sqlite3: ^12.8.0
   publint: 0.3.17

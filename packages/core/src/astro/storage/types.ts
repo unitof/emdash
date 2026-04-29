@@ -66,3 +66,13 @@ export interface LocalStorageConfig {
 	/** Base URL for serving files */
 	baseUrl: string;
 }
+
+/**
+ * Vercel Blob storage configuration
+ */
+export interface VercelBlobStorageConfig {
+	/** Blob access level. Public is the only supported server-side upload mode here. */
+	access?: "public";
+	/** Optional override for the `BLOB_READ_WRITE_TOKEN` runtime env var. */
+	token?: string;
+}

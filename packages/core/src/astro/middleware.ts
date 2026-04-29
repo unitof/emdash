@@ -35,6 +35,7 @@ import {
 	flushRecorder,
 	isInstrumentationEnabled,
 } from "../database/instrumentation.js";
+import type { Database } from "../database/types.js";
 import {
 	EmDashRuntime,
 	type RuntimeDependencies,
@@ -42,10 +43,10 @@ import {
 	type MediaProviderEntry,
 } from "../emdash-runtime.js";
 import { setI18nConfig } from "../i18n/config.js";
-import type { Database, Storage } from "../index.js";
 import type { SandboxRunner } from "../plugins/sandbox/types.js";
 import type { ResolvedPlugin } from "../plugins/types.js";
 import { getRequestContext, runWithContext } from "../request-context.js";
+import type { Storage } from "../storage/types.js";
 import type { EmDashConfig } from "./integration/runtime.js";
 import type { EmDashHandlers } from "./types.js";
 

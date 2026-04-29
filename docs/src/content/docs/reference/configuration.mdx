@@ -13,7 +13,7 @@ Configure EmDash as an Astro integration:
 
 ```js title="astro.config.mjs"
 import { defineConfig } from "astro/config";
-import emdash, { local, r2, s3 } from "emdash/astro";
+import emdash, { blob, local, r2, s3 } from "emdash/astro";
 import { sqlite, libsql, d1 } from "emdash/db";
 
 export default defineConfig({
@@ -70,6 +70,11 @@ storage: local({
 storage: r2({
 	binding: "MEDIA",
 	publicUrl: "https://pub-xxxx.r2.dev", // optional
+});
+
+// Vercel Blob
+storage: blob({
+	access: "public",
 });
 
 // S3-compatible (any platform) — all fields from S3_* environment variables
@@ -485,6 +490,26 @@ fetch handler, not through `process.env`, so `S3_*` environment variables are
 not picked up. Workers deployments should either use the [`r2(config)`](#r2config)
 adapter or pass explicit values to `s3({...})`. See
 [Storage Options](/deployment/storage/#s3-compatible-storage) for details.
+
+### `blob(config?)`
+
+Vercel Blob storage.
+
+| Option   | Type                    | Description |
+| -------- | ----------------------- | ----------- |
+| `access` | `"public"` | Blob access level, default `"public"` |
+| `token`  | `string`                | Optional token override (`BLOB_READ_WRITE_TOKEN`) |
+
+```js
+blob()
+
+blob({
+	access: "public",
+})
+```
+
+The adapter reads `BLOB_READ_WRITE_TOKEN` at runtime when `token` is omitted and
+falls back to EmDash's direct upload endpoint for media uploads.
 
 ## Live Collections
 

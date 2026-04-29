@@ -1,0 +1,39 @@
+{
+  "name": "@emdash-cms/template-blog-vercel",
+  "version": "0.0.3",
+  "private": true,
+  "type": "module",
+  "emdash": {
+    "seed": "seed/seed.json"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "astro preview",
+    "bootstrap": "node ./scripts/bootstrap.mjs",
+    "seed": "node ./scripts/bootstrap.mjs --seed-only",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "catalog:",
+    "@astrojs/vercel": "catalog:",
+    "@emdash-cms/plugin-audit-log": "workspace:*",
+    "astro": "catalog:",
+    "emdash": "workspace:*",
+    "kysely": "^0.27.0",
+    "pg": "^8.0.0",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@astrojs/check": "catalog:"
+  },
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

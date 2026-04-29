@@ -34,6 +34,7 @@ export default defineConfig({
 		"src/database/instrumentation.ts",
 		// Storage adapters (runtime - loaded via virtual:emdash/storage)
 		"src/storage/local.ts",
+		"src/storage/blob.ts",
 		"src/storage/s3.ts",
 		// Media providers
 		"src/media/index.ts",

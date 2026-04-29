@@ -100,6 +100,24 @@ export default () =>
 
 **Runs anywhere.** EmDash uses portable abstractions at every layer -- Kysely for SQL, S3 API for storage -- that work with SQLite, D1, Turso, PostgreSQL, R2, AWS S3, or local files. It runs best on Cloudflare, but it's not locked to it.
 
+## Vercel Preview
+
+This repo now includes a Vercel-first template at [`templates/blog-vercel/`](templates/blog-vercel/) for running EmDash on Vercel with Astro SSR, PostgreSQL, and Vercel Blob. The deployment flow builds from the monorepo root and promotes the template's `.vercel/output` for the final deploy. See [`docs/src/content/docs/deployment/vercel.mdx`](docs/src/content/docs/deployment/vercel.mdx) for the exact setup.
+
+The Vercel path is intentionally a **Node runtime** deployment, not a Cloudflare-style sandboxed plugin runtime. In this mode:
+
+- Media uploads go to Vercel Blob.
+- EmDash content and config live in PostgreSQL.
+- Trusted, in-process plugins work; Cloudflare sandboxed plugins do not.
+
+For WordPress migrations, the model is:
+
+- Import WordPress content into EmDash's PostgreSQL database.
+- Prefer the EmDash Exporter plugin on the WordPress side when available.
+- Otherwise import a WXR export from WordPress `Tools -> Export`.
+- Port WordPress themes into Astro components and styles in the template codebase.
+- Recreate WordPress plugin behavior as EmDash plugins or site code rather than installing WordPress plugins directly.
+
 ## How It Works
 
 EmDash is an Astro integration. Add it to your config and you get a complete CMS: admin panel, REST API, authentication, media library, and plugin system.

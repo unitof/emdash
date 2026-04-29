@@ -18,8 +18,13 @@ export type {
 
 // Storage adapters (for integration config)
 // Note: For R2 bindings, use `r2()` from `@emdash-cms/cloudflare`
-export { local, s3 } from "./storage/index.js";
-export type { StorageDescriptor, LocalStorageConfig, S3StorageConfig } from "./storage/index.js";
+export { blob, local, s3 } from "./storage/index.js";
+export type {
+	StorageDescriptor,
+	LocalStorageConfig,
+	S3StorageConfig,
+	VercelBlobStorageConfig,
+} from "./storage/index.js";
 
 // Integration (build-time only - the emdash() function uses Node.js APIs)
 export { default } from "./integration/index.js";

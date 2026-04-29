@@ -178,6 +178,7 @@ export type {
 	FileInfo,
 	S3StorageConfig,
 	LocalStorageConfig,
+	VercelBlobStorageConfig,
 	StorageDescriptor,
 	CreateStorageFn,
 } from "./storage/types.js";
